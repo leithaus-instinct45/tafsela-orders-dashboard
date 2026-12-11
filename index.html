@@ -764,6 +764,14 @@
   }
 
   function render() {
+    // newest first, whatever order the rows arrived in
+    state.orders.sort(function (a, b) {
+      var pa = parseStamp(a.at), pb = parseStamp(b.at);
+      if (!pa && !pb) return 0;
+      if (!pa) return 1;
+      if (!pb) return -1;
+      return (pb.y - pa.y) || (pb.mo - pa.mo) || (pb.d - pa.d) || (pb.h - pa.h) || (pb.mi - pa.mi);
+    });
     var q = state.query.trim().toLowerCase();
     var rows = state.orders.filter(function (o) {
       if (state.filter !== "all" && statusOf(o).cls !== state.filter) return false;

@@ -250,8 +250,8 @@
     padding:18px 18px 20px;
     display:flex;align-items:center;gap:14px;
   }
-  .credit .lh{width:104px;flex:none}
-  .credit .lh svg{display:block;width:100%;height:auto}
+  .credit .lh{flex:none;display:block}
+  .credit .lh svg{display:block;width:116px;max-width:100%;height:auto;flex:none;background:none;box-shadow:none;border-radius:0}
   .credit .lh svg path{fill:var(--ink)}
   .credit .txt{min-width:0}
   .credit .txt b{display:block;font-size:13.5px;font-weight:800;margin-bottom:3px}
@@ -323,7 +323,7 @@
     .sheet{top:0;bottom:0;left:auto;right:0;width:440px;max-height:none;border-radius:0;border-left:1.5px solid var(--line);transform:translateX(-104%)}
     .sheet.open{transform:translateX(0);visibility:visible;pointer-events:auto}
     .credit{padding:20px 22px}
-    .credit .lh{width:124px}
+    .credit .lh svg{width:132px}
   }
   @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
 </style>
@@ -419,7 +419,7 @@
     </div>
 
     <footer class="credit">
-      <div class="lh" aria-hidden="true"><svg class="logo" preserveAspectRatio="xMidYMid meet" viewBox="0 0 986 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leithaus"><title>Leithaus</title><path d="M123.709 0V77.1466C114.828 78.5718 106.428 82.1373 99.2334 87.5353C95.0407 90.6718 91.3063 94.3783 88.1383 98.5474V0H123.709Z" fill="#F6F0F0"/>
+      <div class="lh" aria-hidden="true"><svg class="lh-mark" preserveAspectRatio="xMidYMid meet" viewBox="0 0 986 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leithaus"><title>Leithaus</title><path d="M123.709 0V77.1466C114.828 78.5718 106.428 82.1373 99.2334 87.5353C95.0407 90.6718 91.3063 94.3783 88.1383 98.5474V0H123.709Z" fill="#F6F0F0"/>
 <path d="M99.2367 87.4524C95.0439 90.5889 91.3095 94.2954 88.1415 98.4644C82.745 105.59 79.1779 113.929 77.7528 122.753H0.0244353V87.4316L99.2367 87.4524Z" fill="#F6F0F0"/>
 <path d="M39.7264 78.8491C61.6668 78.8491 79.4529 61.2025 79.4529 39.4343C79.4529 17.6661 61.6668 0.0195482 39.7264 0.0195482C17.7861 0.0195482 0 17.6661 0 39.4343C0 61.2025 17.7861 78.8491 39.7264 78.8491Z" fill="#F6F0F0"/>
 <path d="M177.004 0V98.4642C173.827 94.2894 170.078 90.5824 165.868 87.4522C158.686 82.0948 150.306 78.5715 141.454 77.1881V0H177.004Z" fill="#F6F0F0"/>

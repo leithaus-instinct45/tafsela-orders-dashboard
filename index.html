@@ -146,7 +146,11 @@
   .msg{margin:14px 0 0;font-size:13.5px;line-height:1.7;border-radius:14px;padding:11px 14px}
   .msg.err{color:#FFD9D6;background:rgba(255,131,125,.16);border:1px solid rgba(255,131,125,.4)}
   .msg.info{color:rgba(255,250,227,.8);background:rgba(255,250,227,.07);border:1px solid rgba(255,250,227,.16)}
-  .gate-foot{margin:0;font-size:12px;color:var(--faint);text-align:center}
+  .gate-foot{margin:0;font-size:12px;color:var(--faint);text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:nowrap}
+  .gate-mark{display:block;flex:none;width:66px}
+  .gate-mark svg{display:block;width:100%;height:auto;background:none;box-shadow:none;border-radius:0}
+  .gate-mark svg path{fill:currentColor}
   .gate-foot a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--coral)}
 
   /* ---------- app shell ---------- */
@@ -423,7 +427,7 @@
       <p class="msg err" id="loginMsg" role="alert" hidden></p>
     </form>
   </section>
-  <p class="gate-foot">نظام من <a href="https://leithaus.business" target="_blank" rel="noopener">لايت هاوس</a></p>
+  <p class="gate-foot" id="gateCredit"><span class="gate-mark" aria-hidden="true"></span><span>نظام من <a href="https://leithaus.business" target="_blank" rel="noopener">لايت هاوس</a></span></p>
 </main>
 
 <div id="app" hidden>
@@ -590,7 +594,7 @@
     return br ? os + " · " + br : os;
   }
   function post(action, extra) {
-    var body = { action: action, token: state.token };
+    var body = { action: action, token: state.token, dev: deviceId() };
     for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) body[k] = extra[k];
     return fetch(ENDPOINT, {
       method: "POST",
@@ -608,7 +612,7 @@
     }).then(function (r) { return r.json(); });
   }
   function apiSessions() {
-    var url = ENDPOINT + "?token=" + encodeURIComponent(state.token) + "&action=sessions&_=" + Date.now();
+    var url = ENDPOINT + "?token=" + encodeURIComponent(state.token) + "&dev=" + encodeURIComponent(deviceId()) + "&action=sessions&_=" + Date.now();
     return fetch(url, { cache: "no-store", redirect: "follow" }).then(function (r) { return r.json(); });
   }
   function devicesPanel() {
@@ -645,7 +649,7 @@
         b.addEventListener("click", function () {
           var id = b.getAttribute("data-dev");
           b.disabled = true; b.textContent = "…";
-          post("revoke-session", { dev: id }).then(function (r) {
+          post("revoke-session", { target: id }).then(function (r) {
             if (r && r.ok) {
               toast("الجهاز اتلغى.");
               if (id === deviceId()) { signOut("الجلسة دي اتلغت من جهاز تاني."); return; }
@@ -904,10 +908,8 @@
     var btn = $("loginBtn");
     btn.disabled = true; btn.textContent = "بنتأكد…";
     setMsg($("loginMsg"), "", null);
-    apiGet(pw).then(function (data) {
-      if (data && data.ok === true) {
-        return startSession(pw).catch(function () { return null; }).then(function () { enterApp(pw); });
-      }
+    startSession(pw).then(function (data) {
+      if (data && data.ok === true) { enterApp(pw); }
       else { setMsg($("loginMsg"), "الباسورد مش صح. جرّب تاني.", "err"); $("pw").select(); }
     }).catch(function () {
       setMsg($("loginMsg"), "مش عارفين نوصل للسيرفر. اتأكد من النت وجرّب تاني.", "err");
@@ -925,7 +927,9 @@
   });
 
   $("refreshBtn").addEventListener("click", function () { load(false); });
-  $("logoutBtn").addEventListener("click", function () { signOut(""); });
+  $("logoutBtn").addEventListener("click", function () {
+    post("revoke-session", { target: deviceId() }).catch(function () {}).then(function () { signOut(""); });
+  });
   $("q").addEventListener("input", function () { state.query = this.value; render(); });
 
   Array.prototype.forEach.call(document.querySelectorAll(".st"), function (b) {
@@ -1041,6 +1045,12 @@
     });
   });
   applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+
+  (function () {
+    var src = document.querySelector("footer.credit .lh");
+    var host = document.querySelector("#gateCredit .gate-mark");
+    if (src && host) host.innerHTML = src.innerHTML;
+  })();
 
   var saved = null;
   try { saved = sessionStorage.getItem(STORE_KEY); } catch (e) {}

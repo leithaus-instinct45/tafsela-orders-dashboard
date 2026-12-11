@@ -546,6 +546,16 @@
     t._h = setTimeout(function () { t.classList.remove("on"); }, 2200);
   }
 
+  function sizeBars() {
+    Array.prototype.forEach.call(document.querySelectorAll(".bar-fill"), function (f) {
+      var track = f.parentNode;
+      var pct = Number(f.getAttribute("data-h")) || 0;
+      var h = track.clientHeight || 0;
+      f.style.height = Math.max(4, Math.round((h * pct) / 100)) + "px";
+    });
+  }
+  window.addEventListener("resize", sizeBars);
+
   function render() {
     state.orders.sort(function (a, b) {
       var pa = parseStamp(a.at), pb = parseStamp(b.at);
@@ -601,9 +611,10 @@
       var h = Math.round((x.v / max) * 100);
       return '<div class="bar-col' + (x.v ? "" : " zero") + '" title="' + x.w + ' ' + x.d + ': ' + num(x.v) + ' ج.م">' +
         '<span class="bar-val">' + (x.v ? (x.v >= 1000 ? Math.round(x.v/1000) + "k" : x.v) : "") + '</span>' +
-        '<span class="bar-track"><span class="bar-fill" style="height:' + (x.v ? Math.max(h, 6) : 4) + '%"></span></span>' +
+        '<span class="bar-track"><span class="bar-fill" data-h="' + (x.v ? Math.max(h, 6) : 4) + '"></span></span>' +
         '<span class="bar-day">' + x.d + '</span></div>';
     }).join("");
+    sizeBars();
 
     // product mix
     var byProd = {};
